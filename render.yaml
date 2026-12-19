@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: ncc-college-management
+    runtime: python
+    region: singapore
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 2 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /healthz
+    disk:
+      name: ncc-persistent-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: NCC_DATABASE_PATH
+        value: /var/data/ncc_portal.db
+      - key: NCC_UPLOAD_DIR
+        value: /var/data/uploads
+      - key: NCC_ADMIN_REG
+        value: ANO001
+      - key: NCC_ADMIN_PASSWORD
+        sync: false
+      - key: COLLEGE_NAME
+        value: PSV College of Engineering and Technology
+      - key: NCC_UNIT
+        value: 5TN AIR SQN TECH NCC Salem
